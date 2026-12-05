@@ -249,8 +249,8 @@ in
       capsule = false;
       border_width = 0.0;
       background_opacity = 1.0;
-      start = [ "workspaces" "taskbar" ];
-      center = [ "active_window" ];
+      start = [ "workspaces" ];
+      center = [ "taskbar" ];
       end = [ "notifications" "tray" "volume" "network" "bluetooth" "battery" "clock" ];
     };
   };
