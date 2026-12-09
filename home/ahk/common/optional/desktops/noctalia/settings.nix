@@ -251,13 +251,16 @@ in
       background_opacity = 1.0;
       start = [ "workspaces" ];
       center = [ "taskbar" ];
-      end = [ "notifications" "tray" "volume" "network" "bluetooth" "battery" "clock" ];
+      end = [ "notifications" "tray" "volume" "network" "bluetooth" "battery" "calculator" "clock" ];
     };
   };
   battery = {
     warning_threshold = 20;
   };
   widget = {
+    calculator = {
+      type = "samuelskovbakke/calculator-plus:widget";
+    };
     taskbar = {
       show_running = true;
       only_active_workspace = true;

@@ -3,6 +3,7 @@
   osConfig,
   inputs,
   lib,
+  pkgs,
   ...
 }:
 {
@@ -16,6 +17,7 @@
   programs.noctalia = {
     enable = true;
     systemd.enable = true;
+    extraPackages = [ pkgs.libqalculate ];
     settings =
       let
         baseSettings = import ./settings.nix { inherit config lib inputs; };

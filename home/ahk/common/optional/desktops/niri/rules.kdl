@@ -140,6 +140,20 @@ window-rule {
   // rules
   open-floating true
 }
+// ========== Bitwarden Firefox extension ==========
+// Keep the Bitwarden extension/passkey popup small and floating over Firefox.
+window-rule {
+  match app-id="firefox$" title="^Extension: .*Bitwarden.*$"
+  open-floating true
+  open-fullscreen false
+  open-maximized false
+  default-column-width {
+    fixed 600
+  }
+  default-window-height {
+    fixed 400
+  }
+}
 // ========== No Focus on open ==========
 window-rule {
   match app-id="^([Ff]irefox)" title="^()$"

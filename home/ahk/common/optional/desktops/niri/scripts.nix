@@ -41,9 +41,80 @@ let
       niri msg action focus-monitor "DP-1"
     '';
   };
+
+  bitwardenFloat = pkgs.writeShellApplication {
+    name = "niri-bitwarden-float";
+    runtimeInputs = [ pkgs.python3 ];
+    text = ''
+      exec python3 - <<'PY'
+      import json
+      import os
+      import re
+      import socket
+      import time
+
+      title_re = re.compile(r"Extension:.*Bitwarden Password Manager", re.IGNORECASE)
+      app_id_re = re.compile(r"^firefox$", re.IGNORECASE)
+
+      def send_action(action):
+          with socket.socket(socket.AF_UNIX) as connection:
+              connection.connect(os.environ["NIRI_SOCKET"])
+              connection.sendall(json.dumps({"Action": action}).encode())
+              connection.shutdown(socket.SHUT_WR)
+              while connection.recv(4096):
+                  pass
+
+      def matches(window):
+          return bool(
+              app_id_re.search(window.get("app_id", ""))
+              and title_re.search(window.get("title", ""))
+          )
+
+      def act_on(window):
+          window_id = window["id"]
+          send_action({"MoveWindowToFloating": {"id": window_id}})
+          send_action({"SetWindowWidth": {"id": window_id, "change": {"SetFixed": 600}}})
+          send_action({"SetWindowHeight": {"id": window_id, "change": {"SetFixed": 400}}})
+          print(f"Floated Bitwarden window {window_id} at 600x400", flush=True)
+
+      windows = {}
+      while True:
+          try:
+              with socket.socket(socket.AF_UNIX) as event_socket:
+                  event_socket.connect(os.environ["NIRI_SOCKET"])
+                  event_socket.sendall(b'"EventStream"')
+                  event_socket.shutdown(socket.SHUT_WR)
+                  stream = event_socket.makefile("r", encoding="utf-8")
+                  for line in stream:
+                      event = json.loads(line)
+                      if "WindowsChanged" in event:
+                          current = {}
+                          for window in event["WindowsChanged"]["windows"]:
+                              matched = matches(window)
+                              if matched and not windows.get(window["id"], False):
+                                  act_on(window)
+                              current[window["id"]] = matched
+                          windows = current
+                      elif "WindowOpenedOrChanged" in event:
+                          window = event["WindowOpenedOrChanged"]["window"]
+                          matched = matches(window)
+                          if matched and not windows.get(window["id"], False):
+                              act_on(window)
+                          windows[window["id"]] = matched
+                      elif "WindowClosed" in event:
+                          windows.pop(event["WindowClosed"]["id"], None)
+          except KeyboardInterrupt:
+              break
+          except (OSError, KeyError, json.JSONDecodeError) as error:
+              print(f"Niri event stream failed: {error}; retrying in 2s", flush=True)
+              time.sleep(2)
+      PY
+    '';
+  };
 in
 {
   home.packages = [
     toggleMonitorZen
+    bitwardenFloat
   ];
 }

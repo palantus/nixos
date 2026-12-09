@@ -21,6 +21,7 @@ overview {
 // ========== Startup ==========
 //
 spawn-at-startup "noctalia-shell"
+spawn-at-startup "niri-bitwarden-float"
 spawn-sh-at-startup "uwsm finalize NIRI_SOCKET"
 spawn-sh-at-startup "nvim-neovide -- -c 'lua require([[resession]]).load([[asc]])'"
 hotkey-overlay {
