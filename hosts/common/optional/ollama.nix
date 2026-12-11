@@ -25,6 +25,10 @@
       OLLAMA_ORIGINS = "http://localhost:*,http://127.0.0.1:*";
       # Sometimes RDNA 4 still needs the explicit env var alongside the helper
       HSA_OVERRIDE_GFX_VERSION = "12.0.1";
+      # Work around hipBLASLt's missing gfx1201 Tensile data lookup.
+      ROCBLAS_USE_HIPBLASLT = "0";
+      # llama-server --fit uses MiB; keep ~5 GiB free for the desktop/projector.
+      LLAMA_ARG_FIT_TARGET = "5120";
     };
   };
 
