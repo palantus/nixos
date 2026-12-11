@@ -251,7 +251,7 @@ in
       background_opacity = 1.0;
       start = [ "workspaces" ];
       center = [ "taskbar" ];
-      end = [ "notifications" "tray" "volume" "network" "bluetooth" "battery" "calculator" "clock" ];
+      end = [ "notifications" "tray" "volume" "network" "bluetooth" "battery" "calculator" "notes" "clock" ];
     };
   };
   battery = {
@@ -260,6 +260,9 @@ in
   widget = {
     calculator = {
       type = "samuelskovbakke/calculator-plus:widget";
+    };
+    notes = {
+      type = "noctalia/notes:notes";
     };
     taskbar = {
       show_running = true;
