@@ -257,16 +257,6 @@
         "monitor 0, match:class ^([Ss]team_app_*)$"
 
         #
-        # ========== Fameshot rules ==========
-        #
-        # flameshot currently doesn't have great wayland support so needs some tweaks
-        #"rounding 0, class:^([Ff]lameshot)$"
-        #"noborder, class:^([Ff]lameshot)$"
-        #"float, class:^([Ff]lameshot)$"
-        #"move 0 0, class:^([Ff]lameshot)$"
-        #"suppressevent fullscreen, class:^([Ff]lameshot)$"
-        # "monitor:DP-1, ${flameshot}"
-
         # ========== Always fullscreen ==========
         "fullscreen true, match:class ^(mpv)$"
         "idle_inhibit fullscreen, match:class ^(mpv)$"

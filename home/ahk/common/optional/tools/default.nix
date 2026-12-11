@@ -15,6 +15,8 @@
 
       # Productivity
       # drawio
+      satty
+      slurp
       grimblast
       libreoffice
       # tmux
@@ -38,9 +40,5 @@
 
       obsidian
       ;
-  };
-
-  services.flameshot = {
-    enable = true;
   };
 }

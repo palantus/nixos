@@ -118,7 +118,7 @@
         #
         # ========== Screenshotting ==========
         #
-        "CTRL_ALT,p,exec,flameshot gui"
+        "CTRL_ALT,p,exec,grim -t ppm -g \"$(slurp)\" - | satty --filename -"
         # "CTRL_ALT,p,exec,grimblast --notify --freeze copy area"
         ",Print,exec,grimblast --notify --freeze copy area"
 

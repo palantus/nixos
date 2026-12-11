@@ -337,7 +337,7 @@ binds {
     screenshot
   }
   Super+Shift+P hotkey-overlay-title="Screenshot" {
-    screenshot
+    spawn-sh "grim -t ppm -g \"$(slurp)\" - | satty --filename -"
   }
   // Super+Ctrl+Shift+P { screenshot write-to-disk=true; }
   // Super+Alt+P { screenshot show-pointer=false; }
