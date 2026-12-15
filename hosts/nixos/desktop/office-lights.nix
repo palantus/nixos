@@ -36,6 +36,11 @@ in
     wants = [ "network-online.target" ];
     after = [ "network-online.target" ];
 
+    unitConfig = {
+      StartLimitIntervalSec = "5min";
+      StartLimitBurst = 5;
+    };
+
     serviceConfig = {
       EnvironmentFile = "/home/ahk/.config/office-lights.env";
       Type = "oneshot";
@@ -45,6 +50,8 @@ in
       ExecStop = "${officeLight}/bin/office-light --off";
       TimeoutStartSec = "30s";
       TimeoutStopSec = "30s";
+      Restart = "on-failure";
+      RestartSec = "15s";
     };
   };
 
