@@ -36,13 +36,21 @@
   #       ''[workspace 1]${obsidian}/bin/obsidian''
   # ];
 
-  # Expose the live xpp checkout as a user-profile command; edits are picked up immediately.
+  # Expose live development checkouts as user-profile commands; edits are picked up immediately.
   home.packages = [
     (pkgs.writeShellApplication {
       name = "xpp";
       runtimeInputs = with pkgs; [ python3 git openssh ];
       text = ''
         exec python3 "$HOME/dev/xpp/cli/xpp.py" "$@"
+      '';
+    })
+    (pkgs.writeShellApplication {
+      name = "axm";
+      runtimeInputs = with pkgs; [ python3 ];
+      text = ''
+        export PYTHONPATH="$HOME/dev/axm-cli''${PYTHONPATH:+:$PYTHONPATH}"
+        exec python3 -m axm_cli "$@"
       '';
     })
   ];
