@@ -195,6 +195,11 @@
       ${config.nix.package}/bin/nix-env \
       --profile /home/${config.hostSpec.username}/.local/state/nix/profiles/home-manager \
       --delete-generations +10
+    ${pkgs.util-linux}/bin/runuser -u ${config.hostSpec.username} -- \
+      ${pkgs.coreutils}/bin/env HOME=/home/${config.hostSpec.username} \
+      ${config.nix.package}/bin/nix-env \
+      --profile /home/${config.hostSpec.username}/.local/state/nix/profiles/profile \
+      --delete-generations +1
   '';
 
   # This creates /bin/sh and symlinks /usr/bin/sh which many 
