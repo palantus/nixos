@@ -80,8 +80,15 @@
       set -g allow-set-title off
       set -g automatic-rename on
       set -g automatic-rename-format '#{b:pane_current_path}#{?#{!=:#{pane_current_command},zsh}, (#{pane_current_command}),}'
-      set -g window-status-current-format '#[fg=#11111b,bg=#{@thm_mauve}] #I #[fg=#cdd6f4,bg=#{@thm_surface_1}] #W '
-      set -g window-status-format '#[fg=#11111b,bg=#{@thm_overlay_2}] #I #[fg=#cdd6f4,bg=#{@thm_surface_0}] #W '
+      # Match the Stylix Base16 Gruvbox dark-medium palette.
+      set -g status-style 'fg=#ebdbb2,bg=#282828'
+      set -g status-left-length 40
+      set -g status-left '#[fg=#fabd2f,bold] #S #[fg=#504945]│'
+      set -g status-right-length 80
+      set -g status-right '#[fg=#83a598] #{b:pane_current_path} #[fg=#504945]│ #[fg=#ebdbb2] %H:%M '
+      set -g window-status-separator ""
+      set -g window-status-format '#[fg=#a89984,bg=#3c3836] #I #[fg=#ebdbb2,bg=#3c3836] #W #[fg=#504945,bg=#282828] '
+      set -g window-status-current-format '#[fg=#282828,bg=#fabd2f,bold] #I #[fg=#ebdbb2,bg=#3c3836,bold] #W #[fg=#504945,bg=#282828] '
       bind c new-window -c "#{pane_current_path}"
       bind | split-window -h -c "#{pane_current_path}"
       bind % split-window -v -c "#{pane_current_path}"
