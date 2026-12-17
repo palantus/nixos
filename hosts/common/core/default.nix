@@ -204,8 +204,15 @@
 
   # This creates /bin/sh and symlinks /usr/bin/sh which many 
   # non-Nix-native scripts expect.
-  system.activationScripts.usr-bin-sh-setup = ''
-    mkdir -m 0755 -p /usr/bin
-    ln -sfn /bin/sh /usr/bin/sh
-  '';
+  # Avoids a recursive symlink
+  system.activationScripts.usr-bin-sh-setup = {
+    deps = [ "binsh" ];
+    text = ''
+      mkdir -m 0755 -p /usr/bin
+
+      if [ ! /bin -ef /usr/bin ]; then
+        ln -sfn /bin/sh /usr/bin/sh
+      fi
+    '';
+  };
 }
