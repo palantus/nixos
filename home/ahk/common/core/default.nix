@@ -96,9 +96,9 @@
         # findutils # find
         # fzf # fuzzy search
         jq # json pretty printer and manipulator
-        nix-tree # nix package tree viewer
+        nix-tree # system package tree viewer
         # neofetch # fancier system info than pfetch
-        # ncdu # TUI disk usage
+        ncdu # TUI disk usage
         # pciutils
         # pfetch # system info
         # pre-commit # git hooks
