@@ -185,6 +185,18 @@
     options = "--delete-older-than 30d";
   };
 
+  # Prune old profiles before the weekly GC so their store paths become collectible.
+  systemd.services.nix-gc.preStart = lib.mkIf pkgs.stdenv.hostPlatform.isLinux ''
+    ${config.nix.package}/bin/nix-env \
+      --profile /nix/var/nix/profiles/system \
+      --delete-generations +10
+    ${pkgs.util-linux}/bin/runuser -u ${config.hostSpec.username} -- \
+      ${pkgs.coreutils}/bin/env HOME=/home/${config.hostSpec.username} \
+      ${config.nix.package}/bin/nix-env \
+      --profile /home/${config.hostSpec.username}/.local/state/nix/profiles/home-manager \
+      --delete-generations +10
+  '';
+
   # This creates /bin/sh and symlinks /usr/bin/sh which many 
   # non-Nix-native scripts expect.
   system.activationScripts.usr-bin-sh-setup = ''
