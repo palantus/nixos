@@ -67,6 +67,7 @@
     filetree.neo-tree = {
       enable = true;
       setupOpts = {
+        close_if_last_window = true;
         enable_opened_markers = false;
       };
     };
