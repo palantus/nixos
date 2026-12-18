@@ -88,7 +88,7 @@
       set -g status-right '#[fg=#83a598] #{b:pane_current_path} #[fg=#504945]│ #[fg=#ebdbb2] %H:%M '
       set -g window-status-separator ""
       set -g window-status-format '#[fg=#a89984,bg=#3c3836] #I #[fg=#ebdbb2,bg=#3c3836] #W #[fg=#504945,bg=#282828] '
-      set -g window-status-current-format '#[fg=#282828,bg=#fabd2f,bold] #I #[fg=#ebdbb2,bg=#3c3836,bold] #W #[fg=#504945,bg=#282828] '
+      set -g window-status-current-format '#[fg=#282828,bg=#fabd2f,bold] #I #W #[fg=#504945,bg=#282828] '
       bind c new-window -c "#{pane_current_path}"
       bind | split-window -h -c "#{pane_current_path}"
       bind % split-window -v -c "#{pane_current_path}"
