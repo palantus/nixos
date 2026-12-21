@@ -4,7 +4,7 @@ let
   browser = [ "firefox.desktop" ];
   editor = [ "nvim.desktop" ];
   media = [ "vlc.desktop" ];
-  imageviewer = [ "org.gnome.Loupe.desktop" ];
+  imageviewer = [ "imv-dir.desktop" ];
   writer = [ "libreoffice-writer.desktop" ];
   spreadsheet = [ "libreoffice-calc.desktop" ];
   slidedeck = [ "libreoffice-impress.desktop" ];
