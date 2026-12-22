@@ -78,6 +78,6 @@
     cmd=/home/ahk/.config/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
   '';
 
-  xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce ["termfilechooser"];
-  xdg.portal.config.common.default = [ "termfilechooser" ];
+  xdg.portal.config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "gtk" ];
+  xdg.portal.config.common.default = [ "gtk" ];
 }
