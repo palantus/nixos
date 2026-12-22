@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   imports = [ 
     ./transmission.nix 
@@ -40,5 +40,13 @@
 
       obsidian
       ;
+  };
+
+  xdg.desktopEntries.ncdu = {
+    name = "ncdu";
+    genericName = "Disk Usage Analyzer";
+    exec = "${pkgs.ncdu}/bin/ncdu -x ${config.home.homeDirectory}";
+    terminal = true;
+    categories = [ "System" "Utility" ];
   };
 }
