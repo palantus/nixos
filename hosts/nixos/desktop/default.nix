@@ -79,6 +79,14 @@
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
+  security.pam.loginLimits = [
+    {
+      domain = "ahk";
+      item = "memlock";
+      type = "-";
+      value = "unlimited";
+    }
+  ];
   services.pipewire = {
     enable = true;
     alsa.enable = true;
