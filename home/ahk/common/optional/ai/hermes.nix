@@ -15,10 +15,21 @@ let
     else
       pmPackages;
   hermes = upstream.override { pmPackages = pmPackagesWithCompatiblePatchelf; };
+  cuaDriver = pmPackagesWithCompatiblePatchelf.cua-driver.overrideAttrs (old: {
+    buildInputs = (old.buildInputs or [ ]) ++ [
+      pkgs.libxkbcommon
+      pkgs.libx11
+      pkgs.libxi
+      pkgs.libxtst
+    ];
+  });
 in
 {
   home.packages = [
     hermes
     hermes.hermesDesktop
+    cuaDriver
   ];
+
+  home.sessionVariables.HERMES_CUA_DRIVER_CMD = "${cuaDriver}/bin/cua-driver";
 }
