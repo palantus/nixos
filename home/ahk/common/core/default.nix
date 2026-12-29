@@ -102,6 +102,7 @@
         # pciutils
         # pfetch # system info
         # pre-commit # git hooks
+        postgresql # postgres client tools incl. pg_dump
         # p7zip # compression & encryption
         ripgrep # better grep
         # steam-run # for running non-NixOS-packaged binaries on Nix

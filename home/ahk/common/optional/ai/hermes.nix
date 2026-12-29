@@ -32,4 +32,5 @@ in
   ];
 
   home.sessionVariables.HERMES_CUA_DRIVER_CMD = "${cuaDriver}/bin/cua-driver";
+  home.sessionVariables.CUA_DRIVER_RS_ENABLE_WAYLAND = "1";
 }
