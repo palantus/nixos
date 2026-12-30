@@ -67,7 +67,7 @@
   # Fix for random network adapter pcie disconnects:
   boot.kernelParams = [ "pcie_port_pm=off" "pcie_aspm.policy=performance" ];
 
-  environment.systemPackages = [ pkgs.davfs2 ];
+  services.davfs2.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
