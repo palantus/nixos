@@ -6,6 +6,7 @@
     gcc
     rustfmt
     cargo
+    cargo-audit
     gh # Github cli
     python3
     file
